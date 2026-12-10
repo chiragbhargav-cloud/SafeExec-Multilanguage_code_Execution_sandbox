@@ -15,7 +15,7 @@ React and Tailwind CSS frontend for `Progress_9_Backend_Final`.
 The frontend uses the deployed Render backend by default:
 
 ```text
-https://safeexec-multilanguage-code-execution-5bv6.onrender.com
+https://safeexec-multilanguage-code-execution-5t0m.onrender.com
 ```
 
 For a different backend, set `VITE_API_URL` in a `frontend/.env` file:
