@@ -68,7 +68,7 @@ function getVideoUrl(problem) {
 }
 
 async function api(path, options = {}) {
-  const apiBaseUrl = (import.meta.env.VITE_API_URL || "https://safeexec-multilanguage-code-execution-ck4t.onrender.com").replace(/\/$/, "");
+  const apiBaseUrl = (import.meta.env.VITE_API_URL || "https://safeexec-multilanguage-code-execution-5bv6.onrender.com").replace(/\/$/, "");
   const response = await fetch(`${apiBaseUrl}${path}`, {
     credentials: "include",
     ...options,

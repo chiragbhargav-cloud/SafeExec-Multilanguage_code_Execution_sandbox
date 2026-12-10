@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const backend = env.API_PROXY_TARGET || "https://safeexec-multilanguage-code-execution-ck4t.onrender.com";
+  const backend = env.API_PROXY_TARGET || "https://safeexec-multilanguage-code-execution-5bv6.onrender.com";
 
   return {
     plugins: [react(), tailwindcss()],
