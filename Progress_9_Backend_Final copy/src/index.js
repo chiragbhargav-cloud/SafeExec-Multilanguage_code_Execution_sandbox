@@ -16,6 +16,7 @@ const configuredOrigins = new Set(
         .filter(Boolean)
 );
 configuredOrigins.add("https://safe-exec-multilanguage-code-execut-omega.vercel.app");
+configuredOrigins.add("https://safe-exec-multilanguage-code-execut-iota.vercel.app");
 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
