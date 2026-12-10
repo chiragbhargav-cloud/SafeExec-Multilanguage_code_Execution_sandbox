@@ -9,6 +9,38 @@ const problemRouter = require("./routes/problemCreator");
 const submitRouter = require("./routes/submit")
 const assistantRouter = require("./routes/assistant");
 
+const configuredOrigins = new Set(
+    (process.env.FRONTEND_URLS || process.env.FRONTEND_URL || "")
+        .split(",")
+        .map(origin => origin.trim())
+        .filter(Boolean)
+);
+
+function isAllowedOrigin(origin) {
+    if (!origin) return false;
+    if (configuredOrigins.has(origin)) return true;
+    if (/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(origin)) return true;
+    return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+
+    if (isAllowedOrigin(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader("Vary", "Origin");
+    }
+
+    if (req.method === "OPTIONS") {
+        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        res.setHeader("Access-Control-Max-Age", "86400");
+        return res.sendStatus(204);
+    }
+
+    next();
+});
 
 app.use(express.json());
 app.use(cookieParser());
