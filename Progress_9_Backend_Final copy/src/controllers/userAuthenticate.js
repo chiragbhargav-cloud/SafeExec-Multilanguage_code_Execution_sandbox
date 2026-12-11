@@ -5,6 +5,14 @@ const bcrypt = require("bcrypt");
 const jwt = require('jsonwebtoken');
 const Submission = require("../models/submission")
 
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+
+const authCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
+};
+
 
 const register = async (req,res)=>{
     
@@ -20,12 +28,10 @@ const register = async (req,res)=>{
      const user =  await User.create(req.body);
      const token =  jwt.sign({_id:user._id , emailId:emailId, role:'user'},process.env.JWT_KEY,{expiresIn: 60*60});
     //  res.cookie('token',token,{maxAge: 60*60*1000});
-    res.cookie('token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    maxAge: 60 * 60 * 1000
-});
+     res.cookie('token', token, {
+        ...authCookieOptions,
+        maxAge: 60 * 60 * 1000
+    });
      res.status(201).send("User Registered Successfully");
     }
     catch(err){
@@ -56,11 +62,9 @@ const login = async (req,res)=>{
         const token =  jwt.sign({_id:user._id , emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
         // res.cookie('token',token,{maxAge: 60*60*1000});
         res.cookie('token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    maxAge: 60 * 60 * 1000
-});
+            ...authCookieOptions,
+            maxAge: 60 * 60 * 1000
+        });
         res.status(200).send("Logged In Succeessfully");
     }
     catch(err){
@@ -82,7 +86,10 @@ const logout = async(req,res)=>{
     //    Token add kar dung Redis ke blockList
     //    Cookies ko clear kar dena.....
 
-    res.cookie("token",null,{expires: new Date(Date.now())});
+    res.cookie("token", "", {
+        ...authCookieOptions,
+        expires: new Date(0)
+    });
     res.send("Logged Out Succesfully");
 
     }
@@ -104,12 +111,10 @@ const adminRegister = async(req,res)=>{
      const user =  await User.create(req.body);
      const token =  jwt.sign({_id:user._id , emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
     //  res.cookie('token',token,{maxAge: 60*60*1000});
-    res.cookie('token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    maxAge: 60 * 60 * 1000
-});
+     res.cookie('token', token, {
+        ...authCookieOptions,
+        maxAge: 60 * 60 * 1000
+    });
      res.status(201).send("User Registered Successfully");
     }
     catch(err){
